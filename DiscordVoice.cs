@@ -344,7 +344,7 @@ public sealed class DiscordVoice : IDisposable
             _channelId = _channelName = _guildName = "";
             _members.Clear();
         }
-        foreach (var m in talking) { m.Talking = false; TalkChanged?.Invoke(ToClient(m), false); }
+        foreach (var m in talking) { m.Talking = false; if (!_cfg.IsIgnored(UidPrefix + m.Id)) TalkChanged?.Invoke(ToClient(m), false); }
     }
 
     /// <summary>Dodaje / aktualizuje osobę z obiektu voice state (wywoływać pod _lock).</summary>
@@ -399,7 +399,7 @@ public sealed class DiscordVoice : IDisposable
                 Member? m = null;
                 string id = data?["user"]?["id"]?.GetValue<string>() ?? "";
                 lock (_lock) if (_members.Remove(id, out var removed)) m = removed;
-                if (m is { Talking: true }) { m.Talking = false; TalkChanged?.Invoke(ToClient(m), false); }
+                if (m is { Talking: true }) { m.Talking = false; if (!_cfg.IsIgnored(UidPrefix + m.Id)) TalkChanged?.Invoke(ToClient(m), false); }
                 if (m != null && m.Id != _myId && _cfg.DiscordVoiceJoinNotices && !_cfg.IsIgnored(UidPrefix + m.Id))
                     Notice?.Invoke(new Notice(T("{0} rozłączył(a) się", m.Name), NoticeKind.Leave, ToClient(m)));
                 break;
