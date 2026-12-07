@@ -1,0 +1,12 @@
+bin/
+obj/
+publish/
+*.user
+.vs/
+*.log
+dist/
+*.zip
+
+qa-data/
+qa-spacing/
+.dotnet-home/
