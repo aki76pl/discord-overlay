@@ -77,6 +77,7 @@ public sealed class ObsServer : IDisposable
             connected = s.Servers.Count > 0,
             minimal = profile?.MinimalMode ?? cfg.MinimalMode,
             horizontal = profile?.HorizontalLayout ?? cfg.HorizontalLayout,
+            noPanel = cfg.NoPanel,
             showChannelList = cfg.ShowChannelList,
             speakerFade = cfg.SpeakerFade,
             hold = Math.Clamp(cfg.SpeakerHoldSeconds, 0, 10) * 1000,
@@ -195,7 +196,7 @@ async function tick() {
     const s = await (await fetch('/state', {cache: 'no-store'})).json();
     const t = s.theme || {};
     const now = performance.now(), present = new Set();
-    const minimal = !!s.minimal;
+    const minimal = !!s.minimal; const bare = minimal || !!s.noPanel;
     const opacity = (m, server) => {
       const key = JSON.stringify([server, m.id, m.uid, m.channelId]); present.add(key);
       let old = speakers.get(key);
@@ -210,7 +211,7 @@ async function tick() {
     root.style.display = minimal && s.horizontal ? 'inline-flex' : 'inline-block';
     root.style.gap = '4px';
     root.style.setProperty('--user-spacing', Math.max(0, Math.min(20, s.userSpacing ?? 2)) + 'px');
-    root.style.background = minimal ? 'transparent' : t.Panel; root.style.border = (minimal ? 0 : s.borderWidth) + 'px solid ' + t.PanelBorder;
+    root.style.background = bare ? 'transparent' : t.Panel; root.style.border = (bare ? 0 : s.borderWidth) + 'px solid ' + t.PanelBorder;
     root.style.borderRadius = s.radius + 'px'; root.style.fontFamily = "'" + s.font + "', 'Segoe UI', sans-serif";
     root.className = s.square ? 'sq' : '';
     const shadow = s.shadow ? 'text-shadow:0 1px 4px #000;' : '';
@@ -227,7 +228,7 @@ async function tick() {
           ? '<span class="voice"><span class="voice-bars' + (m.talking ? ' active' : '') + '" style="color:' + dc + '">' + [240,315,390].map(d => '<i style="animation-delay:' + phase(d) + '"></i>').join('') + '</span></span>'
           : '<span class="voice"><span class="dot' + (pulse ? ' pulse' : '') + '" style="background:' + dc + ';' + glow + ';animation-delay:' + phase(600) + '"></span></span>';
         const nc = m.color || (m.talking ? t.TextTalking : t.Text);
-        return '<div class="row" style="opacity:' + alpha + ';background:' + (!minimal && m.talking ? t.TalkRow : 'transparent') + (small ? ';font-size:12px' : '') + '">'
+        return '<div class="row" style="opacity:' + alpha + ';background:' + (!bare && m.talking ? t.TalkRow : 'transparent') + (small ? ';font-size:12px' : '') + '">'
           + indicator
           + (s.showAvatars ? (m.avatar && /^[A-Za-z0-9+/=]+$/.test(m.avatar) ? '<img class="avatar" src="data:image/png;base64,' + m.avatar + '">' : '<span class="avatar">' + esc(m.initials || '?') + '</span>') : '')
           + '<span style="color:' + nc + ';font-weight:' + (m.talking ? 700 : 400) + ';' + shadow + '">' + (!minimal && m.color ? '★ ' : '') + esc(m.nick) + (m.me && !minimal ? s.texts.me : '') + '</span>'

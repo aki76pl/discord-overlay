@@ -27,6 +27,7 @@ async function tick(){await vm.runInContext('tick()',ctx);}
   state.voiceIndicator='Static';member.talking=true;await tick();assert.doesNotMatch(root.innerHTML,/dot pulse/);
   state.voiceIndicator='Pulse';await tick();assert.match(root.innerHTML,/dot pulse/);
   state.voiceIndicator='Equalizer';await tick();assert.match(root.innerHTML,/voice-eq active/);member.talking=false;await tick();assert.doesNotMatch(root.innerHTML,/voice-eq active/);member.talking=true;
+  state.minimal=false;state.noPanel=true;await tick();assert.equal(root.style.background,'transparent');assert.match(String(root.style.border),/^0px/);assert.match(root.innerHTML,/class="hdr"/);state.noPanel=false;state.minimal=true;
   state.showAvatars=true;member.initials='AB';member.avatar='';await tick();assert.match(root.innerHTML,/class="avatar">AB/);
   member.avatar='YWJj';await tick();assert.match(root.innerHTML,/data:image\/png;base64,YWJj/);
   member.avatar='bad" onclick="alert(1)';await tick();assert.doesNotMatch(root.innerHTML,/onclick/);

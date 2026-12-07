@@ -15,6 +15,7 @@ public sealed class AppearancePreset
     public int UserSpacing { get; set; } = 2;
     public bool MinimalMode { get; set; }
     public bool HorizontalLayout { get; set; }
+    public bool NoPanel { get; set; }
     public bool ShowChannelList { get; set; } = true;
     public bool ShowAvatars { get; set; } = true;
     public bool SnapToEdges { get; set; } = true;
@@ -30,7 +31,7 @@ public sealed class AppearancePreset
     public static AppearancePreset Capture(Config c) => new()
     {
         Theme = DiscordOverlay.Theme.ByName(c.Theme), Scale = c.Scale, Opacity = c.Opacity, Left = c.Left, Top = c.Top,
-        UserSpacing = c.UserSpacing, MinimalMode = c.MinimalMode, HorizontalLayout = c.HorizontalLayout,
+        UserSpacing = c.UserSpacing, MinimalMode = c.MinimalMode, HorizontalLayout = c.HorizontalLayout, NoPanel = c.NoPanel,
         ShowChannelList = c.ShowChannelList, ShowAvatars = c.ShowAvatars,
         SnapToEdges = c.SnapToEdges, AutoHide = c.AutoHide, AutoHideSeconds = c.AutoHideSeconds, AutoHideMode = c.AutoHideMode, AutoHideOpacity = c.AutoHideOpacity,
         VoiceIndicatorStyle = c.VoiceIndicatorStyle, SpeakerFade = c.SpeakerFade,
@@ -58,7 +59,7 @@ public sealed class AppearancePreset
         var theme = Theme with { Name = "Wygląd " + Guid.NewGuid().ToString("N")[..8] }; theme.SaveCustom();
         c.Theme = theme.Name; c.Scale = Math.Clamp(Scale, .6, 2); c.Opacity = Math.Clamp(Opacity, .3, 1);
         c.Left = Math.Clamp(Left, -10000, 10000); c.Top = Math.Clamp(Top, -10000, 10000);
-        c.UserSpacing = Math.Clamp(UserSpacing, 0, 20); c.MinimalMode = MinimalMode; c.HorizontalLayout = HorizontalLayout;
+        c.UserSpacing = Math.Clamp(UserSpacing, 0, 20); c.MinimalMode = MinimalMode; c.HorizontalLayout = HorizontalLayout; c.NoPanel = NoPanel;
         c.ShowChannelList = ShowChannelList; c.ShowAvatars = ShowAvatars;
         c.VoiceIndicatorStyle = VoiceIndicatorStyle is "Bars" or "Static" or "Pulse" ? VoiceIndicatorStyle : "Equalizer";
         c.SnapToEdges = SnapToEdges; c.AutoHide = AutoHide; c.AutoHideSeconds = Math.Clamp(AutoHideSeconds, 2, 60);

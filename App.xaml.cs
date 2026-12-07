@@ -845,9 +845,10 @@ public partial class App : Application
     static void RenderPreviews(string dir)
     {
         System.IO.Directory.CreateDirectory(dir);
-        foreach (var t in Theme.All)
+        var looks = Theme.All.Select(t => (Name: t.Name, Cfg: new Config { Theme = t.Name, Opacity = 1 })).ToList();
+        looks.Add(("no-panel", new Config { Theme = "Discord", Opacity = 1, NoPanel = true }));
+        foreach (var (name, cfg) in looks)
         {
-            var cfg = new Config { Theme = t.Name, Opacity = 1 };
             var w = new OverlayWindow(cfg) { Left = -5000 };
             w.Show();
             w.View.ShowDemo();
@@ -859,7 +860,7 @@ public partial class App : Application
             bmp.Render(el);
             var enc = new System.Windows.Media.Imaging.PngBitmapEncoder();
             enc.Frames.Add(System.Windows.Media.Imaging.BitmapFrame.Create(bmp));
-            var safe = string.Concat(t.Name.Select(ch => System.IO.Path.GetInvalidFileNameChars().Contains(ch) ? '_' : ch));
+            var safe = string.Concat(name.Select(ch => System.IO.Path.GetInvalidFileNameChars().Contains(ch) ? '_' : ch));
             using var f = System.IO.File.Create(System.IO.Path.Combine(dir, safe + ".png"));
             enc.Save(f);
             w.Close();

@@ -280,7 +280,9 @@ public sealed class DiscordVoice : IDisposable
             if (!resp.IsSuccessStatusCode)
             {
                 string err = json?["error_description"]?.GetValue<string>() ?? json?["error"]?.GetValue<string>() ?? resp.StatusCode.ToString();
-                if (err.Contains("redirect", StringComparison.OrdinalIgnoreCase))
+                if (json?["error"]?.GetValue<string>() == "invalid_client")
+                    err = T("Discord nie przyjął Client Secret — zresetuj go w portalu (OAuth2), wklej ponownie i kliknij „Zastosuj”");
+                else if (err.Contains("redirect", StringComparison.OrdinalIgnoreCase))
                     err = T("w portalu Discord dodaj adres {0} w OAuth2 → Redirects", RedirectUri);
                 Status = T("Discord odrzucił logowanie: {0}", err);
                 if (form["grant_type"] == "refresh_token") { _cfg.DiscordRefreshToken = ""; _cfg.DiscordAccessToken = ""; _cfg.Save(); }

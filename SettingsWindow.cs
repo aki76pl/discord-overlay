@@ -162,6 +162,9 @@ public sealed partial class SettingsWindow : Window
         p.Children.Add(Check("Korektor przy moim nicku według głośności mikrofonu", () => _cfg.MicLevelForMe, v => _cfg.MicLevelForMe = v));
         p.Children.Add(Hint("Animacja działa podczas mówienia, również w trybie minimalistycznym i OBS. Discord podaje tylko, kto mówi, a nie jak głośno — dlatego słupki innych osób skaczą umownie. " +
                             "Przy Twoim nicku korektor może reagować na prawdziwy poziom Twojego mikrofonu: program słucha go tylko wtedy, gdy Discord widzi, że mówisz, i niczego nie zapisuje. Uwzględnia systemowe wyłączenie animacji."));
+        p.Children.Add(Header("Tło i ramka"));
+        p.Children.Add(Check("Bez tła i ramki (działa z każdym motywem)", () => _cfg.NoPanel, v => _cfg.NoPanel = v));
+        p.Children.Add(Hint("Zostają nicki, nagłówek i ikony w kolorach motywu. Złota ramka pokazuje się tylko przy przesuwaniu nakładki (Ctrl + przeciągnięcie albo odblokowana pozycja)."));
         p.Children.Add(Header("Tryb minimalistyczny"));
         p.Children.Add(Check("Sam nick i wskaźnik głosu — bez panelu", () => _cfg.MinimalMode, v => _cfg.MinimalMode = v));
         p.Children.Add(Check("Pozioma lista w trybie minimalistycznym", () => _cfg.HorizontalLayout, v => _cfg.HorizontalLayout = v));

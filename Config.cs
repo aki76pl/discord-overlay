@@ -49,6 +49,7 @@ public sealed class Config
     public int SpeakerFadeMilliseconds { get; set; } = 500;
     public bool MinimalMode { get; set; }
     public bool HorizontalLayout { get; set; }
+    public bool NoPanel { get; set; }
     public bool SnapToEdges { get; set; } = true;
     public double Left { get; set; } = 20;
     public double Top { get; set; } = 200;

@@ -502,6 +502,10 @@ public static class Translations
         ["Żeby dźwięki słyszeli inni na Discordzie, potrzebny jest wirtualny kabel audio, np. VB-Audio Virtual Cable. Wybierz tu jego wejście (np. „CABLE Input”) i podaj je do Discorda razem z mikrofonem, np. przez VoiceMeeter. Bez tego dźwięki słyszysz tylko Ty."] = "For others on Discord to hear the sounds you need a virtual audio cable, e.g. VB-Audio Virtual Cable. Select its input here (e.g. “CABLE Input”) and feed it to Discord together with your microphone, e.g. via VoiceMeeter. Without it only you hear the sounds.",
         ["uruchomiony"] = "running",
         ["Na kanale"] = "In channel",
+        ["Tło i ramka"] = "Background and frame",
+        ["Bez tła i ramki (działa z każdym motywem)"] = "No background or frame (works with every theme)",
+        ["Zostają nicki, nagłówek i ikony w kolorach motywu. Złota ramka pokazuje się tylko przy przesuwaniu nakładki (Ctrl + przeciągnięcie albo odblokowana pozycja)."] = "Names, header and icons stay in the theme colours. The gold frame only appears while moving the overlay (Ctrl + drag or unlocked position).",
+        ["Discord nie przyjął Client Secret — zresetuj go w portalu (OAuth2), wklej ponownie i kliknij „Zastosuj”"] = "Discord did not accept the Client Secret — reset it in the portal (OAuth2), paste it again and click “Apply”",
     };
 
     /// <summary>Tłumaczenia niemieckie: klucz = tekst polski.</summary>
@@ -1004,5 +1008,9 @@ public static class Translations
         ["Żeby dźwięki słyszeli inni na Discordzie, potrzebny jest wirtualny kabel audio, np. VB-Audio Virtual Cable. Wybierz tu jego wejście (np. „CABLE Input”) i podaj je do Discorda razem z mikrofonem, np. przez VoiceMeeter. Bez tego dźwięki słyszysz tylko Ty."] = "Damit andere auf Discord die Sounds hören, brauchst du ein virtuelles Audiokabel, z. B. VB-Audio Virtual Cable. Wähle hier seinen Eingang (z. B. „CABLE Input“) und gib ihn zusammen mit deinem Mikrofon an Discord weiter, z. B. über VoiceMeeter. Ohne das hörst nur du die Sounds.",
         ["uruchomiony"] = "läuft",
         ["Na kanale"] = "Im Kanal",
+        ["Tło i ramka"] = "Hintergrund und Rahmen",
+        ["Bez tła i ramki (działa z każdym motywem)"] = "Ohne Hintergrund und Rahmen (funktioniert mit jedem Design)",
+        ["Zostają nicki, nagłówek i ikony w kolorach motywu. Złota ramka pokazuje się tylko przy przesuwaniu nakładki (Ctrl + przeciągnięcie albo odblokowana pozycja)."] = "Namen, Kopfzeile und Symbole bleiben in den Farben des Designs. Der goldene Rahmen erscheint nur beim Verschieben des Overlays (Strg + Ziehen oder entsperrte Position).",
+        ["Discord nie przyjął Client Secret — zresetuj go w portalu (OAuth2), wklej ponownie i kliknij „Zastosuj”"] = "Discord hat das Client Secret nicht akzeptiert — setze es im Portal (OAuth2) zurück, füge es erneut ein und klicke auf „Übernehmen“",
     };
 }

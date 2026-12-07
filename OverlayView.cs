@@ -96,7 +96,7 @@ public sealed class OverlayView : StackPanel
     void ApplyBorder()
     {
         _panel.BorderBrush = _highlight ? Theme.B(_t.Accent) : Theme.B(_t.PanelBorder);
-        _panel.BorderThickness = new Thickness(_highlight ? 2 : Minimal ? 0 : _t.BorderWidth);
+        _panel.BorderThickness = new Thickness(_highlight ? 2 : Minimal || _cfg.NoPanel ? 0 : _t.BorderWidth);
     }
 
     DropShadowEffect? TextShadow() => _t.TextShadow
@@ -207,7 +207,7 @@ public sealed class OverlayView : StackPanel
             Margin = Horizontal ? new Thickness(0, 0, Math.Max(4, _cfg.UserSpacing), 0) : new Thickness(-4, Math.Clamp(_cfg.UserSpacing, 0, 20) / 2.0, -4, Math.Clamp(_cfg.UserSpacing, 0, 20) / 2.0),
             Padding = Minimal ? new Thickness(2) : new Thickness(10, 2, 10, 2),
             CornerRadius = new CornerRadius(Math.Min(_t.Radius, 10)),
-            Background = !Minimal && m.Talking ? Theme.B(_t.TalkRow) : Brushes.Transparent,
+            Background = !Minimal && !_cfg.NoPanel && m.Talking ? Theme.B(_t.TalkRow) : Brushes.Transparent,
         };
         if (_animateSpeaker && SystemParameters.ClientAreaAnimation)
             surface.BeginAnimation(OpacityProperty, new DoubleAnimation(.45, 1, TimeSpan.FromMilliseconds(180)));
@@ -405,7 +405,7 @@ public sealed class OverlayView : StackPanel
         // Tylko mówiący, nikt nie mówi, brak powiadomień — nie zasłaniaj gry pustym panelem.
         bool empty = _memberRows == 0 && _notices.Children.Count == 0 && !_peeking;
         bool hideChrome = empty && !_highlight && !_cfg.ShowChannelList && !_preview;
-        _panel.Background = hideChrome || Minimal ? Brushes.Transparent : Theme.B(_t.Panel);
+        _panel.Background = hideChrome || Minimal || _cfg.NoPanel ? Brushes.Transparent : Theme.B(_t.Panel);
         _content.Visibility = hideChrome || _peeking ? Visibility.Collapsed : Visibility.Visible;
     }
 
